@@ -1,0 +1,12 @@
+name = "musicsync-ai-api"
+main = "worker/index.js"
+compatibility_date = "2026-12-04"
+
+[vars]
+# Replace with your exact GitHub Pages origin, e.g. https://username.github.io
+ALLOWED_ORIGIN = "https://YOUR-USERNAME.github.io"
+
+# Optional R2 binding. Create this bucket before deploying with this binding enabled.
+# [[r2_buckets]]
+# binding = "ASSETS_BUCKET"
+# bucket_name = "musicsync-ai-assets"

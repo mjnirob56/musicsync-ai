@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101321">
+  <title>MusicSync AI — Music Video Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">♫</span><span>MusicSync <b>AI</b></span></a>
+    <div class="top-actions"><span class="save-status" id="saveStatus">Not saved yet</span><button class="btn btn-ghost" id="exportProjectBtn">Export project JSON</button></div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div><p class="eyebrow">AI MUSIC VIDEO DIRECTOR</p><h1>Turn your music + story<br><span>into a cinematic video.</span></h1><p class="muted">Build your story, cast characters, direct scenes and connect an optional open-source video engine.</p></div>
+      <div class="hero-chip"><span class="pulse"></span> Hybrid Story Mode</div>
+    </section>
+
+    <nav class="tabs" aria-label="Workspace">
+      <button class="tab active" data-tab="music">01 · Music</button>
+      <button class="tab" data-tab="story">02 · Story</button>
+      <button class="tab" data-tab="characters">03 · Characters</button>
+      <button class="tab" data-tab="scenes">04 · Scenes</button>
+      <button class="tab" data-tab="export">05 · Export</button>
+    </nav>
+
+    <section class="panel active" id="panel-music">
+      <div class="section-heading"><div><p class="eyebrow">STEP 01</p><h2>Music analysis</h2><p class="muted">Upload a song. The browser reads its duration and estimates beat activity locally.</p></div></div>
+      <label class="upload-zone" for="audioFile"><span class="upload-icon">↑</span><strong>Choose your music file</strong><span class="muted">MP3, WAV, M4A, AAC, OGG · processed in your browser for analysis</span><input id="audioFile" type="file" accept="audio/*"></label>
+      <div class="audio-card hidden" id="audioCard"><div class="audio-meta"><div><strong id="audioName">No audio</strong><p class="muted" id="audioInfo">—</p></div><button class="btn btn-ghost" id="removeAudioBtn">Remove</button></div><audio id="audioPlayer" controls></audio></div>
+      <div class="metrics">
+        <div class="metric"><span>Duration</span><strong id="durationMetric">—</strong></div>
+        <div class="metric"><span>Estimated BPM</span><strong id="bpmMetric">—</strong></div>
+        <div class="metric"><span>Energy</span><strong id="energyMetric">—</strong></div>
+        <div class="metric"><span>Detected peaks</span><strong id="peaksMetric">—</strong></div>
+      </div>
+      <p class="note">BPM and energy are rough browser-side estimates, not studio-grade music transcription. Lyrics and emotional interpretation can be added to the Story section.</p>
+    </section>
+
+    <section class="panel" id="panel-story">
+      <div class="section-heading"><div><p class="eyebrow">STEP 02</p><h2>Hybrid story writer</h2><p class="muted">Your story stays in control. AI-ready fields combine your plot with the song's mood and lyrics.</p></div><span class="tag">HYBRID DEFAULT</span></div>
+      <div class="grid two">
+        <label>Story title<input id="storyTitle" placeholder="e.g. The Last Train Home"></label>
+        <label>Genre<select id="genre"><option>Romance</option><option>Emotional drama</option><option>Thriller</option><option>Action</option><option>Fantasy</option><option>Coming of age</option><option>Custom</option></select></label>
+      </div>
+      <label>Your story / plot<textarea id="storyText" rows="6" placeholder="Write your own story, characters, events, twist and ending..."></textarea></label>
+      <label>Lyrics or key lines<textarea id="lyricsText" rows="4" placeholder="Paste lyrics or selected lines here. Only use lyrics you own or have permission to use."></textarea></label>
+      <div class="grid two">
+        <label>Song mood<select id="mood"><option>Let the music analysis guide me</option><option>Romantic</option><option>Sad / emotional</option><option>Hopeful</option><option>Dark / suspenseful</option><option>Energetic</option><option>Dreamy</option></select></label>
+        <label>Ending<select id="ending"><option>Emotional twist</option><option>Happy</option><option>Tragic</option><option>Open-ended</option><option>Surprise reveal</option><option>Match my story</option></select></label>
+      </div>
+      <div class="button-row"><button class="btn btn-primary" id="buildStoryBtn">Build scene outline from my story</button><button class="btn btn-ghost" id="sampleStoryBtn">Load sample story</button></div>
+      <p class="note">The outline builder creates editable scene drafts in this starter app. The built-in story API creates an editable scene structure. No paid AI text service is required.</p>
+    </section>
+
+    <section class="panel" id="panel-characters">
+      <div class="section-heading"><div><p class="eyebrow">STEP 03</p><h2>Character reference studio</h2><p class="muted">Upload multiple reference photos per character and reuse the same character IDs across scenes.</p></div></div>
+      <form id="characterForm" class="character-form">
+        <div class="grid two"><label>Character name<input id="characterName" required placeholder="e.g. Arif"></label><label>Role<input id="characterRole" placeholder="Hero, heroine, friend, villain..."></label></div>
+        <label>Appearance / continuity notes<textarea id="characterNotes" rows="3" placeholder="Hair, face details, outfit, age appearance, accessories. Keep descriptions consistent."></textarea></label>
+        <label class="file-pick">Reference photos (multiple)<input id="characterImages" type="file" accept="image/*" multiple><span>Choose front, side and 3/4 views if available.</span></label>
+        <button class="btn btn-primary" type="submit">Add character</button>
+      </form>
+      <div id="characterList" class="character-grid empty-state">No characters yet. Add your first reference above.</div>
+      <p class="note">Reference images are stored in this browser session/project draft only. For production, upload them to private object storage and send signed URLs to a provider that supports reference-image conditioning. Face consistency cannot be guaranteed by every model.</p>
+    </section>
+
+    <section class="panel" id="panel-scenes">
+      <div class="section-heading"><div><p class="eyebrow">STEP 04</p><h2>Scene director</h2><p class="muted">Edit each scene, assign several characters, and generate a prompt for your video model.</p></div><button class="btn btn-primary" id="addSceneBtn">＋ Add scene</button></div>
+      <div id="sceneList" class="scene-list empty-state">Build a story outline or add a scene to begin.</div>
+    </section>
+
+    <section class="panel" id="panel-export">
+      <div class="section-heading"><div><p class="eyebrow">STEP 05</p><h2>Render & export</h2><p class="muted">Prepare your storyboard for an AI video provider and final edit.</p></div></div>
+      <div class="grid two">
+        <label>Aspect ratio<select id="aspect"><option value="16:9">16:9 Landscape</option><option value="9:16">9:16 Vertical</option><option value="1:1">1:1 Square</option></select></label>
+        <label>Target resolution<select id="resolution"><option value="1080p">1080p</option><option value="2K">2K</option><option value="4K" selected>4K UHD</option></select></label>
+        <label>Frame rate<select id="fps"><option>24</option><option>30</option><option>60</option></select></label>
+        <label>Container<select id="container"><option>MP4 (H.264)</option><option>MP4 (H.265)</option></select></label>
+      </div>
+      <div class="render-summary" id="renderSummary"><strong>4K UHD target</strong><p class="muted">3840 × 2160 landscape · 24 FPS · MP4</p></div>
+      <div class="button-row"><button class="btn btn-primary" id="prepareBtn">Prepare render package</button><button class="btn btn-ghost" id="downloadStoryboardBtn">Download storyboard JSON</button></div>
+      <div class="api-panel">
+        <h3>MusicSync Own API · Open-source hybrid engine</h3>
+        <p class="muted">Your own Cloudflare API handles story generation, project utilities and optional open-model video jobs. No Kling API or Kling account is used.</p>
+        <label>MusicSync API Worker URL<input id="workerUrl" type="url" placeholder="https://musicsync-ai-api.YOUR-SUBDOMAIN.workers.dev"></label>
+        <label>Private API access token (optional)<input id="appToken" type="password" autocomplete="off" placeholder="Only if you configured APP_API_TOKEN on Worker"></label>
+        <div class="button-row"><button class="btn btn-ghost" id="testApiBtn">Test own API</button><span class="note" id="apiConnectionStatus">API not connected.</span></div>
+        <p class="note">Free mode: story outline API + local audio analysis + browser WebM rendering. Optional AI mode: connect a separately hosted open-source video inference server (for example, a ComfyUI-based adapter) using server-side Worker settings. Cloudflare Workers free hosting does not include a GPU and cannot run large video models itself.</p>
+        <p class="note warning">Do not put model-server tokens in this website or GitHub. Configure them as Worker secrets. A public Worker should have access protection before enabling generation.</p>
+      </div>
+      <div class="local-render">
+        <h3>Local music-video render</h3>
+        <p class="muted">Creates a beat-reactive scene video with your song, titles, lyrics cues and reference photos. This is real local browser rendering, not AI-generated footage. WebM export is limited by your phone/browser.</p>
+        <canvas id="renderCanvas" width="1920" height="1080" aria-label="Video preview"></canvas>
+        <div class="button-row"><button class="btn btn-primary" id="renderVideoBtn">Render full song video (WebM)</button><button class="btn btn-ghost" id="stopRenderBtn" disabled>Stop render</button></div>
+        <p class="note" id="videoRenderStatus">Upload a song and create at least one scene to render. Keep this tab open during rendering.</p>
+        <a id="renderDownload" class="render-download hidden" download="musicsync-video.webm">Download rendered video</a>
+      </div>
+      <pre class="output hidden" id="renderOutput"></pre>
+      <p class="note warning">The free Cloudflare API does not run video-generation models. Real AI footage requires an open-source inference server with suitable GPU hardware. Never place model-server credentials in frontend code.</p>
+    </section>
+
+    <footer><span>MusicSync AI · Local Studio</span><span>Autosaves this project in your browser</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
